@@ -1,22 +1,22 @@
 {
   "files": {
-    "main.css": "/static/css/main.230d22b3.css",
-    "main.js": "/static/js/main.26622da9.js",
+    "main.css": "/static/css/main.1602bfec.css",
+    "main.js": "/static/js/main.f2ed00e4.js",
     "static/media/profile-photo.png": "/static/media/profile-photo.3cb9be9e9d2d9c26a1ff.png",
     "static/media/spooli-app-icon.png": "/static/media/spooli-app-icon.f297d1263e823368dfe1.png",
     "static/media/stemplayer.jpg": "/static/media/stemplayer.f11dc346e998167bf45a.jpg",
     "static/media/bunny.jpg": "/static/media/bunny.ea6d0f096c3f11096123.jpg",
     "static/media/matchmeds.png": "/static/media/matchmeds.f160b8c6b381e94d95e2.png",
     "static/media/jumper.png": "/static/media/jumper.333929d8b8de11b1117b.png",
+    "static/media/app-store-badge.svg": "/static/media/app-store-badge.6274f64822ea078d671d3981afcc9444.svg",
     "static/media/grocerymule.png": "/static/media/grocerymule.9165c9d1cce6974b5512.png",
     "static/media/nhs.png": "/static/media/nhs.6a3183a7318e065992ba.png",
-    "static/media/app-store-badge.svg": "/static/media/app-store-badge.8c4986ee4828b47d16f5cd694ef065f2.svg",
     "index.html": "/index.html",
-    "main.230d22b3.css.map": "/static/css/main.230d22b3.css.map",
-    "main.26622da9.js.map": "/static/js/main.26622da9.js.map"
+    "main.1602bfec.css.map": "/static/css/main.1602bfec.css.map",
+    "main.f2ed00e4.js.map": "/static/js/main.f2ed00e4.js.map"
   },
   "entrypoints": [
-    "static/css/main.230d22b3.css",
-    "static/js/main.26622da9.js"
+    "static/css/main.1602bfec.css",
+    "static/js/main.f2ed00e4.js"
   ]
 }
