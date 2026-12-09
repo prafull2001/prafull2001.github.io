@@ -171,6 +171,30 @@ function About() {
 
           <motion.a
             className="press-item"
+            href="https://curbonline.com/zoom-out/"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4 }}
+          >
+            <div className="press-meta">
+              <span className="press-outlet">Curb: Flip (UW–Madison)</span>
+              <span className="press-date">December 2026</span>
+            </div>
+            <h3 className="press-title">
+              Zoom Out
+            </h3>
+            <p className="press-note">
+              Madison Luick interviews me about why I built Spool and how its
+              spoken or written check-ins help people pause before scrolling.
+            </p>
+          </motion.a>
+
+          <motion.a
+            className="press-item"
             href="https://www.wearefounders.uk/what-8-667-people-said-the-second-before-they-picked-up-their-phone/"
             target="_blank"
             rel="noopener noreferrer"
