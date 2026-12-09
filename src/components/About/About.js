@@ -169,53 +169,79 @@ function About() {
             </h2>
           </motion.div>
 
-          <motion.a
-            className="press-item"
-            href="https://curbonline.com/zoom-out/"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4 }}
-          >
-            <div className="press-meta">
-              <span className="press-outlet">Curb: Flip (UW–Madison)</span>
-              <span className="press-date">December 2026</span>
-            </div>
-            <h3 className="press-title">
-              Zoom Out
-            </h3>
-            <p className="press-note">
-              Madison Luick interviews me about why I built Spool and how its
-              spoken or written check-ins help people pause before scrolling.
-            </p>
-          </motion.a>
+          <div className="press-list">
+            <motion.a
+              className="press-item"
+              href="https://curbonline.com/zoom-out/"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+            >
+              <div className="press-meta">
+                <span className="press-outlet">Curb: Flip (UW–Madison)</span>
+                <span className="press-date">December 2026</span>
+              </div>
+              <h3 className="press-title">
+                Zoom Out
+              </h3>
+              <p className="press-note">
+                Madison Luick interviews me about why I built Spool and how its
+                spoken or written check-ins help people pause before scrolling.
+              </p>
+            </motion.a>
 
-          <motion.a
-            className="press-item"
-            href="https://www.wearefounders.uk/what-8-667-people-said-the-second-before-they-picked-up-their-phone/"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -4 }}
-          >
-            <div className="press-meta">
-              <span className="press-outlet">We Are Founders</span>
-              <span className="press-date">June 2026</span>
-            </div>
-            <h3 className="press-title">
-              What 8,667 People Said the Second Before They Picked Up Their Phone
-            </h3>
-            <p className="press-note">
-              A look at Spool, the screen time app I cofounded, and the voice
-              recording dataset behind it.
-            </p>
-          </motion.a>
+            <motion.a
+              className="press-item"
+              href="https://www.dailycardinal.com/article/2026/07/uw-alum-develops-app-to-fight-screen-addiction"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+            >
+              <div className="press-meta">
+                <span className="press-outlet">The Daily Cardinal</span>
+                <span className="press-date">July 2026</span>
+              </div>
+              <h3 className="press-title">
+                UW alum develops app to fight screen addiction
+              </h3>
+              <p className="press-note">
+                My UW-Madison paper on Spool, the screen time app I cofounded,
+                and why verbalizing the urge before you scroll actually works.
+              </p>
+            </motion.a>
+
+            <motion.a
+              className="press-item"
+              href="https://www.wearefounders.uk/what-8-667-people-said-the-second-before-they-picked-up-their-phone/"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
+              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -4 }}
+            >
+              <div className="press-meta">
+                <span className="press-outlet">We Are Founders</span>
+                <span className="press-date">June 2026</span>
+              </div>
+              <h3 className="press-title">
+                What 8,667 People Said the Second Before They Picked Up Their Phone
+              </h3>
+              <p className="press-note">
+                A look at Spool, the screen time app I cofounded, and the voice
+                recording dataset behind it.
+              </p>
+            </motion.a>
+          </div>
         </div>
 
         {/* Tech Stack */}
