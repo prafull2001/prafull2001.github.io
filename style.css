@@ -202,7 +202,7 @@ p {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* The landscape runs almost to the page edge, with paper showing through the dry brush. */
+/* Keep the stepped silhouette visible and blend the ivory sky into the page. */
 .intro {
   display: grid;
   grid-template-columns: 47% 53%;
@@ -215,12 +215,9 @@ p {
   width: calc(100% + min(6vw, 105px));
   justify-self: start;
   margin-left: -2%;
-  mix-blend-mode: multiply;
-  filter: brightness(1.048) saturate(0.94);
-  mask-image:
-    linear-gradient(to right, transparent, #000 18%, #000 95%, transparent),
-    linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
-  mask-composite: intersect;
+  mix-blend-mode: darken;
+  filter: brightness(1.055) saturate(0.98);
+  mask-image: linear-gradient(to bottom, #000 95%, transparent);
 }
 .hello {
   grid-column: 1;
