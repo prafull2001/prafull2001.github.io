@@ -1,0 +1,272 @@
+/* The primary comparison and its individual filters use the same native renders. */
+.focus-demo {
+  display: grid;
+  grid-template-columns: minmax(285px, 1fr) minmax(0, 0.96fr);
+  grid-template-areas: "stage copy" "stage compare" "stage options" "stage note";
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+  column-gap: clamp(32px, 7vw, 92px);
+  text-align: left;
+  color: #1a293e;
+  font-family: DM, sans-serif;
+}
+#focus-web {
+  margin-top: clamp(48px, 6vw, 88px);
+  border-top: 1px solid var(--line);
+  padding: clamp(38px, 5vw, 72px) 0 0;
+}
+.focus-copy {
+  grid-area: copy;
+  align-self: end;
+}
+.focus-copy h2 {
+  font:
+    500 clamp(2.25rem, 3.65vw, 3rem) / 1.05 News,
+    Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+.focus-copy p {
+  margin: 14px 0 25px;
+  font-size: clamp(1.05rem, 1.35vw, 1.18rem);
+  max-width: 36ch;
+  color: #344056;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.focus-stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  padding: 30px 0;
+  background: linear-gradient(158deg, #c7e3f6, #e2eaf6 54%, #f9dfca);
+  border-radius: 24px;
+}
+.focus-device {
+  width: min(70%, 272px);
+  aspect-ratio: 1040 / 2176;
+  position: relative;
+  filter: drop-shadow(0 15px 13px #182b4724);
+}
+.focus-still {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.focus-layers,
+.focus-layers div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.focus-layers div {
+  background: white center / 100% 100% no-repeat;
+}
+.focus-trail {
+  position: absolute;
+  inset: auto 2.3% 23.345%;
+  background: linear-gradient(#85c9e8, #f2c79c, #4a735c);
+  overflow: hidden;
+}
+.focus-trail::before {
+  content: "";
+  position: absolute;
+  left: 73%;
+  top: 25%;
+  transform: translate(-50%, -50%);
+  width: 19%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe699f0;
+}
+.focus-trail svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.focus-compare,
+.focus-options,
+.focus-demo .focus-note {
+  width: min(100%, 360px);
+}
+.focus-compare {
+  grid-area: compare;
+  background: #ede3d3;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  position: relative;
+  isolation: isolate;
+}
+.focus-compare::before {
+  content: "";
+  border-radius: 12px;
+  background: #24539a;
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  transition: transform 230ms cubic-bezier(0.25, 0.74, 0.3, 1);
+  z-index: -1;
+}
+.focus-compare:has([value="spool"]:checked)::before {
+  transform: translateX(100%);
+}
+.focus-demo label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  font-weight: 540;
+}
+.focus-compare label {
+  justify-content: center;
+  color: #273a55;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.focus-demo input,
+.focus-status {
+  position: absolute;
+  opacity: 0;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+.focus-demo input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  z-index: 1;
+}
+.focus-demo label:has(input:focus-visible) {
+  outline: 3px solid #b54116;
+  outline-offset: 3px;
+}
+.focus-compare input:checked + span {
+  color: white;
+}
+.focus-options {
+  grid-area: options;
+  margin: 18px 0 14px;
+}
+.focus-options label {
+  justify-content: space-between;
+  min-height: 56px;
+  gap: 7px;
+  font-size: 1.055rem;
+  border-bottom: 1px solid #66452533;
+}
+.focus-options i {
+  order: 2;
+  display: block;
+  background: #818998;
+  width: 48px;
+  height: 28px;
+  border-radius: 28px;
+  padding: 3px;
+  transition: background-color 0.18s;
+}
+.focus-options i::before {
+  content: "";
+  background: white;
+  display: block;
+  height: 22px;
+  width: 22px;
+  box-shadow: 0 1px 3px #252b3938;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.focus-options input:checked + i {
+  background: #24539a;
+}
+.focus-options input:checked + i::before {
+  transform: translateX(20px);
+}
+.focus-demo .focus-note {
+  grid-area: note;
+  align-self: start;
+  margin: 0;
+  color: #586170;
+  font-size: 0.9rem;
+  text-wrap: pretty;
+}
+@media (max-width: 720px) {
+  .focus-demo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "compare" "stage" "options" "note";
+    grid-template-rows: auto;
+    gap: 14px;
+    justify-items: center;
+    text-align: center;
+  }
+  .focus-copy h2 {
+    font-size: clamp(1.9rem, 7.9vw, 2.3rem);
+  }
+  .focus-copy p {
+    margin: 8px auto 0;
+    font-size: 1rem;
+  }
+  .focus-options {
+    display: flex;
+    align-items: start;
+    justify-content: space-around;
+    gap: 4px;
+    margin: 0;
+  }
+  .focus-options label {
+    flex-direction: column;
+    font-size: clamp(0.75rem, 3.5vw, 0.88rem);
+    justify-content: flex-start;
+    border: none;
+    gap: 5px;
+    padding: 2px;
+  }
+  .focus-options i {
+    order: 0;
+  }
+  .focus-stage {
+    width: min(100%, 360px);
+    padding: 16px 0;
+    border-radius: 17px;
+  }
+  .focus-device {
+    width: clamp(176px, 25svh, 225px);
+  }
+  .focus-demo .focus-note {
+    font-size: 0.82rem;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 355px) {
+  .focus-options label {
+    font-size: 0.75rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-demo *,
+  .focus-demo ::before {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .focus-demo input {
+    position: static;
+    opacity: 1;
+    width: 21px;
+    height: 21px;
+    margin-right: 6px;
+  }
+  .focus-options i {
+    display: none;
+  }
+  .focus-compare input:checked + span {
+    color: CanvasText;
+  }
+}

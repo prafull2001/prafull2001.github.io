@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcf6eb" />
+    <link rel="canonical" href="https://prafullsharma.me/bunny.html" />
+    <meta
+      name="description"
+      content="Bunny is an iOS app for couples to share notes, answer daily questions and raise a pet together."
+    />
+    <title>Bunny · Prafull Sharma</title>
+    <link rel="icon" href="assets/summit.svg" />
+    <link rel="preload" as="font" href="fonts/newsreader.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cases.css" />
+    <script defer src="demos.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="index.html" aria-label="Prafull Sharma, home"
+        ><img src="assets/summit.svg" width="35" height="35" alt="" /><span>Prafull Sharma</span></a
+      >
+      <nav aria-label="Main">
+        <a href="work.html">Work</a><a href="index.html#about">About</a
+        ><a
+          href="assets/resume.pdf"
+          target="_blank"
+          rel="noopener"
+          aria-label="Resume (PDF, opens in a new tab)"
+          >Resume<svg
+            width="15"
+            height="16"
+            viewBox="0 0 16 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <path d="M2 1.5h8l4 4V16H2zM9.5 1.5V6H14M5 9h6M5 12h4" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="wrap case">
+        <section class="prose">
+          <div>
+            <div class="label"><img src="assets/bunny.webp" alt="" />Live on iOS</div>
+            <h1>Bunny</h1>
+            <p>
+              Bunny lets you leave a note on your partner’s screen, draw on the same whiteboard and take
+              care of a pet together.
+            </p>
+            <p class="number">
+              <strong>2.5M+</strong> cumulative Instagram views<br /><small
+                >Across three Bunny accounts, as of December 2026</small
+              >
+            </p>
+            <div class="links">
+              <a href="https://apps.apple.com/us/app/bunny-love-notes-for-couples/id6756160637"
+                >App Store</a
+              ><a href="https://www.bunnycouples.com">Website</a>
+            </div>
+          </div>
+          <div class="showcase bunny-art">
+            <img
+              src="assets/bunny-home-ui.webp"
+              alt="Bunny shared home with letters, a whiteboard and garden"
+            /><img src="assets/bunny-pet-ui.webp" alt="Caring for the shared pet" />
+          </div>
+        </section>
+        <section class="row" id="quiz-demo">
+          <div>
+            <h2>Two answers, one reveal.</h2>
+            <p>
+              It’s easy to pick the same answer once you’ve seen what your partner wrote. In Bunny you
+              each get to decide first. The second answer unlocks both.
+            </p>
+            <p class="hint">Try the question as Alex, then as Sam. Your choices stay on this page.</p>
+          </div>
+          <div class="quiz-box">
+            <div class="quiz" id="quiz">
+              <div class="quiz-top">
+                <span><span aria-hidden="true">♡</span> DAY 01</span
+                ><span id="quiz-progress">0 of 2 answered</span>
+              </div>
+              <h3>What sounds like a better Saturday?</h3>
+              <div class="pair-state">
+                <span id="person-a" class="person"><span class="face a">A</span> Alex</span
+                ><span class="pair-line"></span
+                ><span id="person-b" class="person"><span class="face b">S</span> Sam</span>
+              </div>
+              <div id="quiz-body" aria-live="polite">
+                <p id="quiz-instruction">Alex, pick one. Sam won’t see it yet.</p>
+                <button data-choice="A picnic in the park">A picnic in the park</button
+                ><button data-choice="A movie night at home">A movie night at home</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="row story">
+          <div>
+            <h2>Finding other couples</h2>
+            <p>
+              I led search and content engineering for Bunny’s website. The features people could describe
+              to a partner in a sentence made good starting points for the site. A note on a lock screen
+              is one. A pet you feed together is another.
+            </p>
+            <div class="links"><a href="https://www.bunnycouples.com">Visit Bunny</a></div>
+          </div>
+          <img
+            src="assets/note.webp"
+            alt="The in-app Bunny character holding a love note"
+            loading="lazy"
+          />
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

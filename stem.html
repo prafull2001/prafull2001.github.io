@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcf6eb" />
+    <link rel="canonical" href="https://prafullsharma.me/stem.html" />
+    <meta
+      name="description"
+      content="Play four stems with A, S, D and F. A browser version of my Arduino music controller."
+    />
+    <title>Stem Player · Prafull Sharma</title>
+    <link rel="icon" href="assets/summit.svg" />
+    <link rel="preload" as="font" href="fonts/newsreader.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="mixer.css" />
+    <script type="module" src="mixer.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href="index.html" aria-label="Prafull Sharma, home"
+        ><img src="assets/summit.svg" width="35" height="35" alt="" /><span>Prafull Sharma</span></a
+      >
+      <nav aria-label="Main">
+        <a href="work.html">Work</a><a href="index.html#about">About</a
+        ><a
+          href="assets/resume.pdf"
+          target="_blank"
+          rel="noopener"
+          aria-label="Resume (PDF, opens in a new tab)"
+          >Resume<svg
+            width="15"
+            height="16"
+            viewBox="0 0 16 18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+            aria-hidden="true"
+          >
+            <path d="M2 1.5h8l4 4V16H2zM9.5 1.5V6H14M5 9h6M5 12h4" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="wrap case instrument">
+        <section id="mix-demo" data-mode="hold" aria-labelledby="title">
+          <div class="instrument-heading">
+            <h1 id="title">Stem <em>Player</em></h1>
+            <p id="instructions">Hold A, S, D or F to play a part. Hold all four to hear the full mix.</p>
+            <div class="mode" role="radiogroup" aria-label="Playing mode" aria-describedby="instructions">
+              <label
+                ><input type="radio" name="mode" value="hold" autocomplete="off" checked /><span
+                  >Hold</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="mode" value="toggle" autocomplete="off" /><span
+                  >Toggle</span
+                ></label
+              >
+            </div>
+          </div>
+          <div class="studio">
+            <figure class="turntable">
+              <div id="stage">
+                <img
+                  id="still"
+                  src="device/device.webp"
+                  alt="Model of the Arduino and breadboard connected to four pressure sensors on cardboard."
+                  width="1080"
+                  height="720"
+                />
+                <div id="model" aria-hidden="true"></div>
+              </div>
+              <figcaption>
+                <span id="rotation">Four-sensor controller</span
+                ><button id="reset-view" hidden>Reset view</button>
+              </figcaption>
+            </figure>
+            <div class="console" aria-label="Stem mixer" role="group">
+              <div class="transport">
+                <button id="open-stems" hidden>Open stems</button>
+                <input type="file" accept="audio/mpeg,.mp3" id="stem-files" multiple hidden />
+                <button id="transport" aria-label="Play song" disabled>
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M5 2 22 12 5 22Z" /></svg
+                  ><span>Play</span>
+                </button>
+                <div class="song">
+                  <div>
+                    <div class="track-title">
+                      <strong id="track">No track loaded</strong>
+                      <select id="song-chooser" aria-label="Choose a song" hidden></select>
+                      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                        <path
+                          d="M3 6l5 5 5-5"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                    <span id="duration" hidden
+                      ><time id="time">0:00</time> / <span id="length"></span
+                    ></span>
+                  </div>
+                  <div class="scrub" hidden>
+                    <div class="wave" aria-hidden="true"><i></i></div>
+                    <input
+                      type="range"
+                      id="seek"
+                      min="0"
+                      value="0"
+                      step="0.1"
+                      aria-label="Song position"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="channels">
+                <div class="channel" style="--wire: #247bc7">
+                  <button class="switch" aria-label="Drums" aria-pressed="false" aria-keyshortcuts="A">
+                    <kbd>A</kbd>
+                    <span
+                      >Drums<span class="meter" aria-hidden="true"><i></i></span></span
+                    ><small>Off</small>
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                    aria-label="Drums volume"
+                    aria-valuetext="100%"
+                  />
+                </div>
+                <div class="channel" style="--wire: #d76217">
+                  <button class="switch" aria-label="Melody" aria-pressed="false" aria-keyshortcuts="S">
+                    <kbd>S</kbd>
+                    <span
+                      >Melody<span class="meter" aria-hidden="true"><i></i></span></span
+                    ><small>Off</small>
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                    aria-label="Melody volume"
+                    aria-valuetext="100%"
+                  />
+                </div>
+                <div class="channel" style="--wire: #8650ab">
+                  <button class="switch" aria-label="Bass" aria-pressed="false" aria-keyshortcuts="D">
+                    <kbd>D</kbd>
+                    <span
+                      >Bass<span class="meter" aria-hidden="true"><i></i></span></span
+                    ><small>Off</small>
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                    aria-label="Bass volume"
+                    aria-valuetext="100%"
+                  />
+                </div>
+                <div class="channel" style="--wire: #bf3f64">
+                  <button class="switch" aria-label="Vocals" aria-pressed="false" aria-keyshortcuts="F">
+                    <kbd>F</kbd>
+                    <span
+                      >Vocals<span class="meter" aria-hidden="true"><i></i></span></span
+                    ><small>Off</small>
+                  </button>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="100"
+                    aria-label="Vocals volume"
+                    aria-valuetext="100%"
+                  />
+                </div>
+              </div>
+              <div class="desk-line">
+                <span role="status" id="status">All parts muted</span
+                ><button id="reset-mix">Reset mix</button>
+              </div>
+            </div>
+          </div>
+          <div class="credit-line">
+            <p class="track-credit" role="status">
+              The sensors and sliders work silently until a song is loaded.
+            </p>
+          </div>
+          <noscript>Turn on JavaScript for the mixer, or watch the original build below.</noscript>
+        </section>
+        <section class="row build">
+          <div>
+            <h2>It started with cardboard.</h2>
+            <p>
+              The idea came from Kanye West’s <em>Donda</em> Stem Player. I wanted to play a song like a
+              chord, with one finger on each part.
+            </p>
+            <p>
+              Over a weekend I taped four pressure sensors to a piece of cardboard and wired them to an
+              Arduino. The harder I pressed, the louder that part got. When I lifted my hand, the whole
+              song went quiet.
+            </p>
+            <p>
+              Here, the sliders set the volume under each finger. Switch to Toggle if you want to leave a
+              part playing when you let go.
+            </p>
+            <div class="links">
+              <a href="https://www.youtube.com/watch?v=b77IK56quzs">Watch the build</a
+              ><a href="https://github.com/prafull2001/stem-glove">Hardware code</a>
+            </div>
+          </div>
+          <figure class="photos">
+            <img
+              loading="lazy"
+              src="assets/stemplayer.webp"
+              alt="Actual wiring of the four resistors taped onto cardboard"
+            /><img
+              loading="lazy"
+              src="assets/stem-setup.webp"
+              alt="Notes on the breadboard’s analog inputs"
+            />
+          </figure>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

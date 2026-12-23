@@ -1,0 +1,31 @@
+{
+  "tracks": [
+    {
+      "title": "Fancy",
+      "duration": 319.38666666666666,
+      "frames": 14084952,
+      "rate": 44100,
+      "bpm": null,
+      "dir": "track-1",
+      "artist": "Drake, T.I., Swizz Beatz"
+    },
+    {
+      "title": "Life Is Beautiful",
+      "duration": 186.36,
+      "frames": 8218476,
+      "rate": 44100,
+      "bpm": null,
+      "dir": "track-2",
+      "artist": "Larry June, 2 Chainz, The Alchemist"
+    },
+    {
+      "title": "Johnny P's Caddy",
+      "duration": 225.0,
+      "frames": 9922500,
+      "rate": 44100,
+      "bpm": null,
+      "dir": "track-3",
+      "artist": "Benny The Butcher, J. Cole"
+    }
+  ]
+}
