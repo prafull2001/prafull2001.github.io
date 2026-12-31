@@ -294,16 +294,39 @@ const routeProps={
 }
 const areas=Object.keys(routeProps)
 const props=[...new Set(Object.values(routeProps))]
-function section(distance){
- const leg=distance<openingLength?0:1+Math.floor((distance-openingLength)/sectionLength)
- const name=areas[leg%areas.length]
- return {name,next:areas[(leg+1)%areas.length],prop:routeProps[name],end:openingLength+leg*sectionLength}
+function randomIndex(seed){
+ let rand=seed>>>0
+ return size=>{
+   rand=(Math.imul(1664525,rand)+1013904223)>>>0
+   return Math.floor(rand/4294967296*size)
+ }
+}
+function makeRoute(seed,previousExit){
+ // Scenery must never consume a random draw meant for a pickup or obstacle.
+ const index=randomIndex(Math.imul(seed+1,0x9e3779b9)),laps=[]
+ function shuffle(){
+   // Leave the hallway at index zero and shuffle the seven destinations.
+   const order=areas.slice()
+   function swap(i,j){const a=order[i];order[i]=order[j];order[j]=a}
+   for(let i=order.length-1;i>1;i--)swap(i,1+index(i))
+   if(order[1]===previousExit)swap(1,2+index(order.length-2))
+   previousExit=order[1]
+   return order
+ }
+ return function section(distance){
+   const leg=distance<openingLength?0:1+Math.floor((distance-openingLength)/sectionLength)
+   const lap=Math.floor(leg/areas.length),i=leg%areas.length
+   // Hazards look ahead, while the camera still draws the outgoing room.
+   while(laps.length<=lap)laps.push(shuffle())
+   const order=laps[lap],name=order[i]
+   return {name,next:order[(i+1)%order.length],prop:routeProps[name],end:openingLength+leg*sectionLength}
+ }
 }
 const lanes=[-1,0,1]
-function makeCourse(seed,emit=()=>{}){
- let rand=seed>>>0
- const pick=a=>{rand=(Math.imul(1664525,rand)+1013904223)>>>0;return a[Math.floor(rand/4294967296*a.length)]}
- const s={distance:0,time:0,speed:startSpeed,goal:0,x:0,height:0,vy:0,slide:-1,landing:0,diving:false,bank:0,
+function makeCourse(seed,emit=()=>{},previousExit){
+ const section=makeRoute(seed,previousExit)
+ const index=randomIndex(seed),pick=a=>a[index(a.length)]
+ const s={section,distance:0,time:0,speed:startSpeed,goal:0,x:0,height:0,vy:0,slide:-1,landing:0,diving:false,bank:0,
     hearts:3,immune:0,coins:0,magnet:0,phase:.04,ended:false,items:[],event:emit,passes:0,nextJump:0,
     dodges:0,coinsPicked:0,healed:0,magnets:0,slides:0}
  let id=0,wave=0,at=0,route=0,blocked=0,cupSite=null
@@ -472,7 +495,7 @@ function makeCourse(seed,emit=()=>{}){
  s.motion=()=>({bank:s.bank,air:Math.min(1,s.height/peak),vertical:s.vy/jumpV,dive:s.diving,landing:s.landing,slideProgress:s.slide<0?-1:s.slide/slideTime})
  opening();return s
 }
-module.exports={makeCourse,kinds,slideTime,peak,section,areas,props}
+module.exports={makeCourse,kinds,slideTime,peak,areas,props}
 
 return module.exports})();
 modules.hallway=(()=>{const module={exports:{}};
@@ -2613,9 +2636,9 @@ const entrance={
  planetarium:['PLANETARIUM','#292553','#ffda7d'],
  hallway:['MAIN HALL','#274567','#ffcf50']
 }
-module.exports=function campus(c,w,h,meters){
+module.exports=function campus(c,w,h,meters,section){
  // The last metre of the outgoing floor is still behind the runner.
- const {name,next,end}=modules.course.section(meters-1)
+ const {name,next,end}=section(meters-1)
  const z=end-meters+3.8
  if(z<=2.93)return modules[next](c,w,h,meters)
  if(z>=37.5)return modules[name](c,w,h,meters)
@@ -4004,7 +4027,7 @@ function createPainter(canvas,sprites,actor,campus,reduced){
    c.fillStyle='#b4c9da';c.fillRect(0,0,W,H)
    c.save()
    if(impact>.11&&!reduced)c.translate(impact*14*sin(t*144),impact*12*cos(t*165))
-   campus(c,W,H,ready?.16:s.distance)
+   campus(c,W,H,ready?.16:s.distance,s.section)
    if(!reduced&&!ready&&s.speed>8){
       // Speed lines stay along the walls, clear of the three running lanes.
       const rush=sat((s.speed-8)/6)
@@ -4370,6 +4393,7 @@ module.exports=async function main(assets){
  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
  let muted=!!read('muted'),best=read('best'),bestPoints=read('points')
  let runner=read('runner')===1?'pigeon':'classic'
+ let previousExit=modules.course.areas[read('lastExit')]
  let mode='loading',now=0,last=0,acc=0,round=0,s,renderer,crashTime=0,buttonsAt=0
  const step=1/120
  const sprites=modules.props()
@@ -4478,9 +4502,13 @@ module.exports=async function main(assets){
  }
  function reset(ready=false){
    crashTime=0;renderer.reset();fx.reset()
-   s=modules.course.makeCourse((Date.now()+ ++round*777)>>>0,onEvent)
+   s=modules.course.makeCourse((Date.now()+ ++round*777)>>>0,onEvent,previousExit)
    setMode(ready?'ready':'run')
-   if(!ready){fx.unlock();fx.play('start');hud();focus()}
+   if(!ready){
+      previousExit=s.section(0).next
+      write('lastExit',modules.course.areas.indexOf(previousExit))
+      fx.unlock();fx.play('start');hud();focus()
+   }
    renderer.paint(s,mode,now,0)
  }
  function pause(){
